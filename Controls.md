@@ -29,11 +29,15 @@ One tap is enough: the button shows **Confirming…** until the tracker answers,
 
 These are set on the tracker itself:
 
-- **Vibration or movement**: bumps, knocks or towing while parked
-- **Low car battery**: below 11.5 V on MiCODUS trackers
+- **Vibration or movement**: bumps, knocks or towing while parked. MiCODUS trackers only watch for it while the alarm is on.
+- **Low car battery**: on MiCODUS trackers, set the voltage with **−** and **+** under **Alert below**, in steps of 0.1 V (11.5 V at first)
 - **Tracker unplugged**: power to the tracker is cut
 
-**Speeding** is worked out by your Traccar server, not the tracker. Turn it on, then set the limit with **−** and **+** under **Alert above**, in steps of 10 km/h from 30 to 200.
+**Speeding**: turn it on, then set the limit with **−** and **+** under **Alert above**, in steps of 10 km/h from 30 to 200. Your Traccar server watches the limit for any tracker. A MiCODUS tracker is sent the limit too (`SPEED,ON,<limit>,0#`, a moment after the last tap), so it raises its own alarm as well. One speeding burst shows as one alert, even when both report it.
+
+**Ignition on / off**: ignition alerts come from the tracker's ACC wire, which every report carries, so they work on any tracker. On a MiCODUS tracker the switch also sends `ACCALM,ON,2,0#` (or `ACCALM,OFF#`), so the tracker reports ignition changes at once and only to the server. Out of the box it also texts them to the SIM's owner.
+
+These commands, and their answers, show in the [Alerts](Alerts) list like any other.
 
 <br clear="right">
 
@@ -47,17 +51,32 @@ If the car is offline, the app won't send these, because the setting couldn't be
 
 ## Tracker
 
-- **Locate now**: asks the tracker for a fresh position.
+At first, this card has:
+
+- **Locate now**: asks the tracker for a fresh position. A MiCODUS tracker answers with where it is, in words.
 - **Update rate**: how often the tracker reports. Choose from every 5 s driving / 1 min parked, every 10 s / 3 min, every 30 s / 5 min, or every 1 min / 10 min. Faster rates use more mobile data.
 - **Restart tracker**: restarts it. It's back online within a minute or two.
+
+You choose what's here: see below.
 
 ## Advanced commands
 
 Turn on **More → Commands → Advanced commands** to add this section. It has:
 
-- every command Traccar offers for your tracker
+- on MiCODUS trackers:
+  - **Send all settings to the tracker**: sends every setting on this screen (the tracker alerts, speed limit, low battery voltage and arming automatically), one at a time, each once the last is answered. Out of the box a MiCODUS tracker has its own settings, and some of them text or call the SIM's owner, so run this once after fitting one. It stops if the car goes offline.
+  - **Tracker status**, **Tracker alarm settings** and **Tracker settings**: ask the tracker (`STATUS#`, `ALARM#`, `PARAM#`) and show its answer
+- Traccar's commands for your tracker that need nothing more than a tap. The ones the app's own buttons already send are left out. On MiCODUS trackers only **Locate once** and **Clear the tracker's alarm** are listed: the others are ignored by the tracker, or (factory reset, power off) leave it unreachable except by SMS. On other trackers, **Factory reset** and **Turn tracker off** ask first.
 - the commands saved on your server
-- a **Custom command** box, for any command from your tracker's manual
+- a **Custom command** box, for any command from your tracker's manual. The answer shows in the Alerts list.
+
+### Choosing what's on Controls
+
+With Advanced commands on, every command has a star. Tap it under **Advanced commands** to move the command up to the **Tracker** card, and tap the coloured star in the **Tracker** card to move it back down. This works for Locate now, Update rate and Restart tracker too.
+
+To keep a custom command as a button (say `STATUS#`), type it in the **Custom command** box and tap the star next to **Send**.
+
+Each car has its own choice. Turning Advanced commands off hides the stars and the section, and the Tracker card stays as you set it.
 
 Accounts with **Limit commands** set in Traccar can only send the server's saved commands. The app picks the matching saved command for every button, so link the saved commands to both the account and the car. See [Your Traccar server](Traccar-server).
 
