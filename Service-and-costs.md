@@ -47,9 +47,17 @@ The items and their intervals are kept on your phone; the records they read are 
 
 - **Add a record** at the top: pick the type (service, repairs, upgrades, fuel or tax), the date, and fill in the rest. A fuel record asks how much went in, whether you filled to full and whether you missed a fill-up before it. Tax has no odometer.
 - Tap any **record** in the list to change it, or to **delete** it (tap Delete twice). Picking another type moves the record to that type. Tags, extra fields and attached files a record has in LubeLogger are kept.
-- **Add a reminder** at the bottom of Reminders, or tap one to change it. Give a due date, an odometer reading, or both; with both, whichever comes first counts. Reminders can't be deleted from here; do that in LubeLogger.
+- **Add a reminder** at the bottom of Reminders, or tap one to change it or to **delete** it (tap Delete twice). Give a due date, an odometer reading, or both; with both, whichever comes first counts.
 
 Numbers can be typed with a dot or a comma. If LubeLogger refuses a change, its own message is shown; with an API key that usually means the key's role is too low.
+
+## With CarDash (optional)
+
+[CarDash](https://github.com/bornaradusin/CarDash), on the car's radio, reads the exact kilometres from the dashboard. Connected to the same LubeLogger, it puts them there once a day, and CarTracker can use them:
+
+- **Service items** count from LubeLogger's newest reading, so with CarDash they follow the dashboard with nothing to turn on.
+- **Match the kilometres to CarDash**, under the LubeLogger settings at the bottom of the Service tab, also sets the tracker's own odometer (the one on the car screen and in trips) from those readings. The app looks at most every half hour. It finds the tracker's count at the moment the dashboard was read and moves today's count by the difference, so driving since then is kept. Changes under 200 m are left alone. It needs a Traccar account that's allowed to change the odometer; the setting's hint says what happened last time.
+- **Service items done in CarDash** arrive as service records with the item's name, so the same item here fills up too, as long as it has the same name in both apps.
 
 ## Reminder notifications
 
